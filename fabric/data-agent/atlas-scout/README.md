@@ -57,6 +57,21 @@ the business rules and the SQL recipes the agent relies on live in
 `ai_instructions.md` and `datasource_instructions.md`. `fewshots.json` stays
 as the reference SQL for each pattern.
 
+## Names and case
+
+The agent queries the SQL analytics endpoint of the Atlas SQL database. The
+endpoint collation, `Latin1_General_100_BIN2_UTF8`, is case sensitive, while
+the database itself uses `SQL_Latin1_General_CP1_CI_AS`: `LIKE '%asmdb%'`
+finds 18 rows in the database and none on the endpoint, where the items are
+named `asmDB...`. The instructions and example queries therefore compare names
+as `LOWER(column) LIKE '%<lower-case name>%'`. When nothing matches, the agent
+retries each distinctive word, reads a type word such as "data lake" or
+"report" as an item type filter, and resolves a name shared by a lakehouse and
+its SQL endpoint to the lakehouse.
+
+`datasource_instructions.md` is close to the 15,000-character limit. It lists
+only the columns whose meaning is not obvious from the schema.
+
 ## Provision or update the agent
 
 ```powershell

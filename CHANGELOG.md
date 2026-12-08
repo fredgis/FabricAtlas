@@ -8,6 +8,25 @@ release tag was published.
 
 ## [Unreleased]
 
+## [3.0.14] - 2026-12-08
+
+No schema or synchronization change, no resync needed. Publish the updated agent with `fabric/data-agent/atlas-scout/provision.py`.
+
+### Fixed
+
+- Atlas Scout found no item when a name was typed in another case. The Data Agent queries the SQL analytics endpoint of the Atlas SQL database, whose collation (`Latin1_General_100_BIN2_UTF8`) is case sensitive, unlike the database itself (`SQL_Latin1_General_CP1_CI_AS`). "Give me the lineage of asmdb datalake" returned nothing because the lakehouse is named `asmDBLake`. The agent instructions and example queries now compare names with `LOWER()`, retry each distinctive word, and turn a type word (data lake, warehouse, report) into an item type filter.
+- A name shared by a lakehouse and its SQL endpoint resolves to the lakehouse, so its lineage is no longer empty.
+- Example queries that searched text in the wrong case now return their matches on FGI-MAIN: measures containing "sales" (0 rows before, 20 now), tenant settings for service principals and external users (8, now 16), columns named customer_key (61, now 71).
+
+### Changed
+
+- To stay under the 15,000-character limit of the Data Agent, the data source instructions no longer list column names that the agent already reads from the schema. Every rule and value meaning is kept.
+
+### Documentation
+
+- README: the "What's new in 3.0" section is removed. A Changelog badge at the top of the README links to this file, and the Atlas Scout section explains how names are matched.
+- The whitepaper and its PDF move to 3.0.14. The Data Agent README and the architecture notes describe the case-sensitive endpoint.
+
 ## [3.0.13] - 2026-12-08
 
 No schema or synchronization change, no resync needed.
@@ -1231,7 +1250,8 @@ Fabric Atlas 3.0 runs on the generally available Rayfin 2.0 and adds the governa
 - Centralized lineage, object and status colors in the shared theme.
 - Improved keyboard focus, semantic control states, scrollbars and reduced-motion behavior.
 
-[Unreleased]: https://github.com/fredgis/FabricAtlas/compare/v3.0.13...HEAD
+[Unreleased]: https://github.com/fredgis/FabricAtlas/compare/v3.0.14...HEAD
+[3.0.14]: https://github.com/fredgis/FabricAtlas/releases/tag/v3.0.14
 [3.0.13]: https://github.com/fredgis/FabricAtlas/releases/tag/v3.0.13
 [3.0.12]: https://github.com/fredgis/FabricAtlas/releases/tag/v3.0.12
 [3.0.11]: https://github.com/fredgis/FabricAtlas/releases/tag/v3.0.11

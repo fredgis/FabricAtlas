@@ -16,7 +16,7 @@ export const REPOSITORY_URL =
 
 export const APP_VERSION =
   (import.meta.env.VITE_APP_VERSION as string | undefined) ??
-  "3.0.13";
+  "3.0.14";
 
 export const BUILD_COMMIT =
   (import.meta.env.VITE_APP_BUILD_COMMIT as string | undefined) ?? "development";
@@ -56,6 +56,27 @@ export function sameDeploymentGeneration(
 }
 
 export const RELEASES: AtlasRelease[] = [
+  {
+    version: "3.0.14",
+    date: "2026-12-08",
+    title: "Atlas Scout finds items by name in any case",
+    sections: [
+      {
+        title: "Fixed",
+        items: [
+          "Atlas Scout found no item when a name was typed in another case. The agent reads the SQL analytics endpoint of the Atlas database, which compares text case by case, so \"asmdb datalake\" did not find the lakehouse asmDBLake.",
+          "A type word in the question (data lake, warehouse, report) narrows the search to that item type, and a lakehouse is used before its SQL endpoint of the same name.",
+          "Searches such as measures containing \"sales\" or tenant settings for service principals now also find matches written in another case.",
+        ],
+      },
+      {
+        title: "Upgrade",
+        items: [
+          "Publish the updated agent with fabric/data-agent/atlas-scout/provision.py. No schema or synchronization change, no resync needed.",
+        ],
+      },
+    ],
+  },
   {
     version: "3.0.13",
     date: "2026-12-08",
