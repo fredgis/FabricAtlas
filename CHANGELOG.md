@@ -8,11 +8,25 @@ release tag was published.
 
 ## [Unreleased]
 
+## [3.0.13] - 2026-12-08
+
+No schema or synchronization change, no resync needed.
+
+### Fixed
+
+- Atlas Scout answers again. Fabric retired the OpenAI Assistants-compatible endpoint of Data Agents (`/aiassistant/openai`), so every question failed with `410 FeatureNotAvailable`. Scout now calls the agent's MCP endpoint (`/v1/mcp/workspaces/{ws}/dataagents/{id}/agent`) with the same delegated `DataAgent.Execute.All` token, and runs each question as an MCP task: progress comes from the task status, and Stop cancels the task.
+
+### Changed
+
+- The MCP endpoint keeps no conversation: a follow-up question is sent with a bounded copy of the previous question and answer.
+- The endpoint returns the answer without the SQL steps and result rows, so the Evidence panel is replaced by a link to the same response in the Fabric portal.
+
 ### Documentation
 
 - README: Atlas Insights section with a capture over the four FGI workspaces, Atlas Insights and Retirement radar in *What it does*, the 3.0 patch releases in *What's new in 3.0*, and the roadmap row for posture reporting outside Atlas.
 - Whitepaper updated to 3.0.12 and its PDF regenerated: a new Atlas Insights chapter with its figure, the Retirement radar, the 3.0.1 to 3.0.12 patch releases, the three most recent runs kept per item, and updated limits, figure index and glossary.
 - Markdown audit: no em or en dashes or curly quotes left in the project documentation; AGENTS.md lists the Insights and Retirement radar modules and the UI rules the tests enforce.
+- Atlas Scout in the README, the architecture notes, the Data Agent README and the whitepaper: MCP endpoint, follow-up context and the link to Fabric. The whitepaper and its PDF move to 3.0.13.
 
 ## [3.0.12] - 2026-11-19
 
@@ -1217,7 +1231,8 @@ Fabric Atlas 3.0 runs on the generally available Rayfin 2.0 and adds the governa
 - Centralized lineage, object and status colors in the shared theme.
 - Improved keyboard focus, semantic control states, scrollbars and reduced-motion behavior.
 
-[Unreleased]: https://github.com/fredgis/FabricAtlas/compare/v3.0.12...HEAD
+[Unreleased]: https://github.com/fredgis/FabricAtlas/compare/v3.0.13...HEAD
+[3.0.13]: https://github.com/fredgis/FabricAtlas/releases/tag/v3.0.13
 [3.0.12]: https://github.com/fredgis/FabricAtlas/releases/tag/v3.0.12
 [3.0.11]: https://github.com/fredgis/FabricAtlas/releases/tag/v3.0.11
 [3.0.10]: https://github.com/fredgis/FabricAtlas/releases/tag/v3.0.10

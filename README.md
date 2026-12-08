@@ -46,7 +46,8 @@ Governance Center (3.0.5) and **Atlas Insights**, a charts-only dashboard over
 every synchronized workspace (3.0.9 to 3.0.12). They also made synchronization
 sturdier: a long run history no longer blanks the jobs section, incremental
 runs keep the coverage of reused items, and a full rescan is forced every 60
-days instead of every 7.
+days instead of every 7. In 3.0.13, Atlas Scout moved to the Data Agent MCP
+endpoint after Fabric retired the Assistants API it used.
 
 See [CHANGELOG.md](CHANGELOG.md) for the details and upgrade notes.
 
@@ -579,16 +580,16 @@ https://github.com/user-attachments/assets/672017c7-7d79-4788-9083-77eac489a853
   - *Which tables do notebooks read and write?*
   - *Which Fabric connections does Tom Berg own, and which items use them?*
 - **Rich answers.** Markdown is rendered into headings, numbered findings,
-  priority pills, health gauges and sortable tables. Every answer can show
-  the SQL the agent ran and the raw result rows.
+  priority pills, health gauges and sortable tables. Each answer links to the
+  same response in the Fabric portal.
 - **Lineage drawn as a graph.** When an answer contains source and target
   columns, Scout draws an animated lineage graph, for item lineage as well as
   table, column, measure and ontology dependencies. Broken links and failing
   items are highlighted, and the edge table stays one click away.
 - **Live progress and Stop.** Scout shows each step (secure session,
   understanding, querying the Atlas store, writing the answer). Stop cancels
-  the agent run. If the service still reports a run as active, even on a new
-  conversation, Scout cancels it and continues in a fresh thread.
+  the agent run. A follow-up question is sent with the previous question and
+  answer, so it can refer to them.
 
 <img src="docs/screenshots/atlas-scout-lineage-v2.png" alt="Atlas Scout drawing the downstream lineage of the LH_Healthcare_Clinical lakehouse as a graph, followed by a prioritized finding" width="100%">
 
@@ -602,6 +603,9 @@ https://github.com/user-attachments/assets/672017c7-7d79-4788-9083-77eac489a853
     <td align="center"><em>Live progress while the agent queries the store</em></td>
   </tr>
 </table>
+
+Since 3.0.13, Scout calls the agent through its MCP endpoint. Fabric retired
+the OpenAI Assistants-compatible endpoint that earlier versions used.
 
 The agent definition (instructions, example queries and provisioning script)
 is versioned in

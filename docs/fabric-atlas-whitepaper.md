@@ -6,7 +6,7 @@ author: "Fabric Atlas project"
 lang: en-GB
 ---
 
-> This paper documents Fabric Atlas 3.0.12. FGI-MAIN is used as the real
+> This paper documents Fabric Atlas 3.0.13. FGI-MAIN is used as the real
 > deployment example. Most figures were captured on 28 October 2026 with
 > release 2.6.4; the Atlas Scout and external lineage figures were captured
 > with release 2.7. The Atlas Insights figure was captured on 19 November 2026
@@ -613,17 +613,21 @@ DAX dependencies, relationships, ontology bindings and object-level lineage,
 plus domains, OneLake roles and tenant settings.
 
 Answers are rendered as headings, numbered findings, priority pills, health
-gauges and sortable tables. Every answer can show the SQL the agent ran and
-the raw result rows. When an answer contains source and target columns, Scout
+gauges and sortable tables, and each answer links to the same response in the
+Fabric portal. When an answer contains source and target columns, Scout
 draws a lineage graph and highlights broken links and failing items.
 
 ![Atlas Scout drawing the downstream lineage of a lakehouse, followed by a prioritized finding.](screenshots/atlas-scout-lineage-v2.png){ width=100% }
 
 Scout shows each step of the run: secure session, understanding, querying the
-Atlas store and writing the answer. Stop cancels the agent run. If the service
-still reports a run as active, Scout cancels it and continues in a fresh
-thread. Scout waits up to five minutes for an answer: an item question runs
-four or five SQL steps in sequence, about 30 seconds each.
+Atlas store and writing the answer. Stop cancels the agent run. Scout waits up
+to five minutes for an answer: an item question runs four or five SQL steps in
+sequence, about 30 seconds each.
+
+Since 3.0.13, Scout calls the agent through its MCP endpoint and runs each
+question as an MCP task, because Fabric retired the OpenAI Assistants-compatible
+endpoint. The MCP endpoint keeps no conversation, so a follow-up question is
+sent with the previous question and answer.
 
 ![Floating Scout window with suggested questions.](screenshots/atlas-scout-dock-v2.png){ width=80% }
 
@@ -777,7 +781,7 @@ security policy for static-hosted Fabric Apps* applies a fixed policy that
 cannot be customized; on 18 November 2026 it blocked the Entra token requests
 that synchronization needs, so it must stay off for Atlas users.
 
-### Patch releases 3.0.1 to 3.0.12
+### Patch releases 3.0.1 to 3.0.13
 
 None of the patch releases changes the schema or the synchronization
 generation, so an incremental synchronization is enough after each upgrade.
@@ -797,6 +801,9 @@ generation, so an incremental synchronization is enough after each upgrade.
   the active one only.
 * **Map minimap** (3.0.9). The viewport rectangle follows zoom and scrolling,
   and a click or drag in the minimap moves the map.
+* **Atlas Scout** (3.0.13). Fabric retired the OpenAI Assistants-compatible
+  endpoint of Data Agents, and every question failed with HTTP 410. Scout now
+  calls the agent through its MCP endpoint, described under Atlas Scout.
 
 ## Access review and departure planning
 
