@@ -16,7 +16,7 @@ export const REPOSITORY_URL =
 
 export const APP_VERSION =
   (import.meta.env.VITE_APP_VERSION as string | undefined) ??
-  "3.0.12";
+  "3.0.13";
 
 export const BUILD_COMMIT =
   (import.meta.env.VITE_APP_BUILD_COMMIT as string | undefined) ?? "development";
@@ -56,6 +56,26 @@ export function sameDeploymentGeneration(
 }
 
 export const RELEASES: AtlasRelease[] = [
+  {
+    version: "3.0.13",
+    date: "2026-12-08",
+    title: "Atlas Scout answers again",
+    sections: [
+      {
+        title: "Fixed",
+        items: [
+          "Atlas Scout: Fabric retired the Assistants API that Scout used, so every question failed with a 410 error. Scout now calls the Data Agent through its MCP endpoint.",
+        ],
+      },
+      {
+        title: "Changed",
+        items: [
+          "A follow-up question carries a short copy of the previous question and answer, because the MCP endpoint keeps no conversation.",
+          "The endpoint no longer returns the SQL steps and result rows. The Evidence panel is replaced by a link that opens the same answer in Fabric.",
+        ],
+      },
+    ],
+  },
   {
     version: "3.0.12",
     date: "2026-11-19",

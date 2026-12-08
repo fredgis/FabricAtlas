@@ -374,12 +374,15 @@ Access validation.
 ## Atlas Scout
 
 Atlas Scout is an optional chat over a published Fabric Data Agent whose only
-data source is the Atlas SQL database. The browser calls the agent's
-OpenAI-compatible endpoint with a delegated `DataAgent.Execute.All` token. It
-creates a thread, posts the question, polls the run and reads the answer, the
-SQL steps and the result rows. Stop cancels the active run. If posting a
-question reports a run that is still active, on a reused or a brand new thread,
-the client cancels that run and retries once in a fresh thread.
+data source is the Atlas SQL database. The browser calls the agent's MCP
+endpoint (`/v1/mcp/workspaces/{ws}/dataagents/{id}/agent`, JSON-RPC over
+streamable HTTP) with a delegated `DataAgent.Execute.All` token. It opens one
+MCP session, finds the agent's question tool, and runs each question as an MCP
+task: it polls the task status for progress and reads the answer, which links
+to the same response in the Fabric portal. Stop cancels the task. The endpoint
+keeps no conversation, so a follow-up question carries a bounded copy of the
+previous question and answer. Fabric retired the OpenAI Assistants-compatible
+endpoint that Scout used before 3.0.13.
 
 The client (`src/atlas/scout.ts`) never writes to Atlas. Answer Markdown is
 parsed by `src/atlas/scout-markdown.ts`, which also detects lineage tables

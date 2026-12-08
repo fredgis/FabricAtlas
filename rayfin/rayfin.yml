@@ -1,6 +1,6 @@
 id: fabric-atlas
 name: Fabric Atlas
-version: 3.0.12
+version: 3.0.13
 secrets:
   - name: ATLAS_POWERBI_SCANNER_ENABLED
     description: Optional scanner adapter switch. Missing or false keeps it disabled.
