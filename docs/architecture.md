@@ -384,6 +384,11 @@ keeps no conversation, so a follow-up question carries a bounded copy of the
 previous question and answer. Fabric retired the OpenAI Assistants-compatible
 endpoint that Scout used before 3.0.13.
 
+The agent queries the SQL analytics endpoint of the Atlas SQL database. Its
+collation, `Latin1_General_100_BIN2_UTF8`, is case sensitive, while the
+database uses `SQL_Latin1_General_CP1_CI_AS`, so the agent instructions
+compare names with `LOWER()`.
+
 The client (`src/atlas/scout.ts`) never writes to Atlas. Answer Markdown is
 parsed by `src/atlas/scout-markdown.ts`, which also detects lineage tables
 (item or object level) and lays them out as a graph. The agent can query every

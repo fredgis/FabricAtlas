@@ -7,6 +7,7 @@ together lineage, item metadata, access, sensitivity, connections and run histor
 the last validated snapshot in Fabric so everyone sees the same state.
 
 [![Release](https://img.shields.io/github/v/release/fredgis/FabricAtlas?display_name=tag&style=flat-square)](https://github.com/fredgis/FabricAtlas/releases/latest)
+[![Changelog](https://img.shields.io/badge/Changelog-087B69?style=flat-square)](CHANGELOG.md)
 [![License](https://img.shields.io/github/license/fredgis/FabricAtlas?style=flat-square)](LICENSE)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![Rayfin](https://img.shields.io/badge/Rayfin-Data_App-1677C8?style=flat-square)](https://github.com/microsoft/rayfin)
@@ -26,30 +27,6 @@ the last validated snapshot in Fabric so everyone sees the same state.
 ## Fabric Atlas demo
 
 https://github.com/user-attachments/assets/ba0162fb-70fc-40f1-9374-fccd87a324f9
-
-## What's new in 3.0
-
-Fabric Atlas 3.0 runs on the generally available **Rayfin 2.0** and adds the
-governance signals announced at **Microsoft Ignite 2026**:
-
-- sensitivity downgrades along lineage, dormant producers and Dataflow Gen1
-  dataflows to upgrade;
-- Fabric app default identities in findings, the Catalog and the departure pack;
-- Eventstream topology in lineage, policy set rules (Preview) and Data Agent
-  telemetry tenant switches;
-- the Sync Brief sent to Teams, the `atlas_get_departure_pack` MCP tool and a
-  production hardening checklist;
-- the Ignite 2026 item types, including PostgreSQL database and Policy set.
-
-The 3.0 patch releases added two review screens: the **Retirement radar** in
-Governance Center (3.0.5) and **Atlas Insights**, a charts-only dashboard over
-every synchronized workspace (3.0.9 to 3.0.12). They also made synchronization
-sturdier: a long run history no longer blanks the jobs section, incremental
-runs keep the coverage of reused items, and a full rescan is forced every 60
-days instead of every 7. In 3.0.13, Atlas Scout moved to the Data Agent MCP
-endpoint after Fabric retired the Assistants API it used.
-
-See [CHANGELOG.md](CHANGELOG.md) for the details and upgrade notes.
 
 ## What it does
 
@@ -607,6 +584,11 @@ https://github.com/user-attachments/assets/672017c7-7d79-4788-9083-77eac489a853
 Since 3.0.13, Scout calls the agent through its MCP endpoint. Fabric retired
 the OpenAI Assistants-compatible endpoint that earlier versions used.
 
+Names can be typed in any case: the agent compares them in lower case, tries
+each distinctive word, and reads a type word such as "data lake" or "report"
+as the item type. "asmdb datalake" finds the lakehouse `asmDBLake`, not its
+SQL endpoint of the same name.
+
 The agent definition (instructions, example queries and provisioning script)
 is versioned in
 [`fabric/data-agent/atlas-scout`](fabric/data-agent/atlas-scout/README.md).
@@ -765,7 +747,7 @@ the Rayfin-first collector path, manifest-last publication, current entity
 groups and the exact Rayfin platform gaps that keep Python compatibility and
 browser-driven synchronization in place. The editable deck (with the whitepaper PDF embedded),
 PDF export and PlantUML sources are in [`prez/`](prez/). The deck describes
-2.9; the 3.0 changes are listed in [What's new in 3.0](#whats-new-in-30).
+2.9; the 3.0 changes are listed in the [changelog](CHANGELOG.md).
 
 </details>
 
