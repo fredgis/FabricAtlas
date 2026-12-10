@@ -26,7 +26,7 @@ the last validated snapshot in Fabric so everyone sees the same state.
 
 ## Fabric Atlas demo
 
-https://github.com/user-attachments/assets/ba0162fb-70fc-40f1-9374-fccd87a324f9
+https://github.com/user-attachments/assets/5d2aa878-53ba-46bb-a618-7a35ea473fbf
 
 ## What it does
 
