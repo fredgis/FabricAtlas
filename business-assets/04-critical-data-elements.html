@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Fabric Atlas · Critical data elements (mockup)</title>
+<style>
+:root{
+  --bg:#f5f5f5;--fg:#242424;--card:#fff;--primary:#117865;--brand-fg:#0c695a;--secondary:#fafafa;
+  --muted:#f0f0f0;--muted-fg:#616161;--border:#e0e0e0;--input:#d1d1d1;
+  --purple:#742774;--magenta:#b146c2;--blue:#0078d4;--teal:#117865;
+  --w-bg:#fff8eb;--w-fg:#835b00;--d-bg:#fcf0f0;--d-fg:#a4262c;--s-bg:#edf6ef;--s-fg:#28623c;--i-bg:#edf4fc;--i-fg:#245f96;
+  --p-bg:#f7eef7;--p-fg:#742774;
+  --sh2:0 0 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.14);
+  --sh4:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI","Segoe UI Web (West European)",-apple-system,sans-serif;font-size:13px;line-height:18px;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased}
+.num{font-family:Bahnschrift,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:Consolas,"Cascadia Mono",monospace}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.spectrum{position:absolute;top:0;left:0;right:0;height:3px;z-index:10;background:linear-gradient(90deg,var(--purple),var(--magenta) 34%,var(--blue) 67%,var(--teal))}
+.app{display:flex;min-height:100vh;padding-top:3px;position:relative}
+aside{width:224px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:15px 14px 12px}
+.brand-mark{width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--sh4);background:linear-gradient(145deg,var(--purple),var(--blue) 56%,var(--teal))}
+.brand-t{font-size:15px;font-weight:600;line-height:18px}
+.brand-s{font-size:11px;line-height:14px;color:var(--muted-fg);margin-top:1px}
+nav{padding:0 10px 10px}
+.ng{margin-top:10px}.ng:first-child{margin-top:0}
+.ngl{display:flex;align-items:center;gap:6px;padding:0 10px 4px;font-size:10px;line-height:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg)}
+.ng.new{background:rgba(17,120,101,.045);border:1px solid rgba(17,120,101,.18);border-radius:6px;padding:7px 4px 4px;margin-left:-4px;margin-right:-4px}
+.ng.new .ngl{color:var(--brand-fg)}
+.ni{position:relative;display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:4px;font-size:13px;line-height:18px;font-weight:500;color:rgba(36,36,36,.75);margin-bottom:1px;white-space:nowrap}
+.ni.active{background:rgba(17,120,101,.11);color:var(--brand-fg);font-weight:600}
+.ni.active:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:9px;background:var(--primary)}
+.new-pill{display:inline-flex;align-items:center;font-size:9.5px;line-height:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:0 6px;border-radius:999px;background:rgba(17,120,101,.14);color:var(--brand-fg)}
+.wscard{margin:auto 12px 12px;border:1px solid var(--border);background:var(--secondary);border-radius:6px;padding:10px 11px;font-size:12px;color:var(--muted-fg)}
+.wscard .k{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.wscard .v{font-size:13px;font-weight:700;color:var(--fg);margin-top:2px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0e700e;flex-shrink:0}
+
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{height:52px;flex-shrink:0;background:var(--card);box-shadow:var(--sh2);display:flex;align-items:center;gap:10px;padding:0 20px;z-index:2}
+.crumb{font-size:13px;color:var(--muted-fg);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.crumb b{color:var(--fg);font-weight:600}
+.hsp{flex:1}
+.search{display:flex;align-items:center;gap:8px;height:32px;width:300px;padding:0 10px;border-radius:4px;background:var(--secondary);border:1px solid var(--border);font-size:12.5px;color:var(--muted-fg);white-space:nowrap}
+kbd{margin-left:auto;font-family:"Segoe UI";font-size:11px;line-height:16px;border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff;color:var(--muted-fg)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:4px;font-size:12.5px;font-weight:600;border:1px solid var(--input);background:var(--card);color:var(--fg);white-space:nowrap}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.sm{height:26px;padding:0 9px;font-size:12px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--brand-fg)}
+.btn.danger{color:var(--d-fg)}
+.syncmeta{font-size:12px;color:var(--muted-fg);white-space:nowrap;display:flex;align-items:center;gap:6px}
+
+.canvas{flex:1;padding:18px 24px 22px;background:radial-gradient(circle at 92% -8%,rgba(116,39,116,.05),transparent 28%),var(--bg)}
+.pagehead{display:flex;align-items:flex-end;gap:16px;margin-bottom:14px}
+.pagehead h1{margin:0;font-size:21px;line-height:28px;font-weight:600}
+.pagehead .sub{font-size:12.5px;line-height:18px;color:var(--muted-fg);margin-top:2px;max-width:720px}
+.pagehead .acts{margin-left:auto;display:flex;gap:8px}
+.card{background:var(--card);border-radius:8px;box-shadow:var(--sh2);border:1px solid var(--border);min-width:0}
+.ch{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--border)}
+.ch h2{margin:0;font-size:13.5px;line-height:18px;font-weight:600;display:flex;align-items:center;gap:7px}
+.ch .meta{margin-left:auto;font-size:11.5px;color:var(--muted-fg);white-space:nowrap}
+.cb{padding:12px 14px}
+.grid{display:grid;gap:12px}
+.kpi{padding:11px 14px}
+.kpi .l{font-size:11.5px;color:var(--muted-fg);display:flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
+.kpi .v{font-size:24px;line-height:30px;font-weight:700;margin-top:2px}
+.kpi .v small{font-size:13px;font-weight:600;color:var(--muted-fg)}
+.kpi .d{font-size:11.5px;color:var(--muted-fg);margin-top:1px;white-space:nowrap}
+.tabsrow{display:flex;align-items:center;border-bottom:1px solid var(--border);padding:0 10px;background:var(--card);border-radius:0 0 8px 8px}
+.tab{position:relative;padding:10px 12px;font-size:13px;font-weight:600;color:var(--muted-fg);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tab.on{color:var(--brand-fg)}
+.tab.on:after{content:"";position:absolute;left:9px;right:9px;bottom:-1px;height:2px;border-radius:2px;background:var(--brand-fg)}
+.tab .c{font-size:11px;font-weight:600;background:var(--muted);color:var(--muted-fg);border-radius:9px;padding:0 6px;line-height:16px}
+.tab.on .c{background:rgba(17,120,101,.12);color:var(--brand-fg)}
+
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.input{height:30px;border:1px solid var(--input);border-radius:4px;display:flex;align-items:center;padding:0 10px;font-size:12.5px;background:#fff;gap:7px;color:var(--muted-fg);white-space:nowrap}
+.sel{height:30px;border:1px solid var(--input);border-radius:4px;display:inline-flex;align-items:center;padding:0 8px 0 10px;font-size:12px;background:#fff;gap:5px;color:var(--fg);white-space:nowrap}
+.sel.active{border-color:var(--primary);background:rgba(17,120,101,.08);color:var(--brand-fg);font-weight:600}
+.sel em{font-style:normal;color:var(--muted-fg)}
+.seg{display:inline-flex;border:1px solid var(--input);border-radius:4px;overflow:hidden;background:#fff}
+.seg span{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;font-size:12px;font-weight:600;color:var(--muted-fg)}
+.seg span.on{background:rgba(17,120,101,.1);color:var(--brand-fg)}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+th{background:var(--secondary);text-align:left;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-fg);padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:middle;overflow:hidden}
+tr:last-child td{border-bottom:0}
+tr.on td{background:rgba(17,120,101,.06)}
+tr.on td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
+.tg{border-radius:5px;color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:12px}
+.av{border-radius:50%;color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:12px;box-shadow:0 0 0 2px #fff}
+.cell{display:flex;align-items:center;gap:8px;min-width:0}
+.cell .t{min-width:0}
+.cell b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .s{font-size:11px;line-height:15px;color:var(--muted-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nowrap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:16px;font-weight:600;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.b-w{background:var(--w-bg);color:var(--w-fg);border:1px solid rgba(131,91,0,.22)}
+.b-s{background:var(--s-bg);color:var(--s-fg);border:1px solid rgba(40,98,60,.22)}
+.b-d{background:var(--d-bg);color:var(--d-fg);border:1px solid rgba(164,38,44,.22)}
+.b-i{background:var(--i-bg);color:var(--i-fg);border:1px solid rgba(36,95,150,.22)}
+.b-p{background:var(--p-bg);color:var(--p-fg);border:1px solid rgba(116,39,116,.22)}
+.b-m{background:var(--muted);color:var(--muted-fg);border:1px solid var(--border)}
+.b-t{background:rgba(17,120,101,.09);color:var(--brand-fg);border:1px solid rgba(17,120,101,.25)}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border:1px solid var(--border);border-radius:999px;font-size:11.5px;background:#fff;color:var(--fg);white-space:nowrap}
+.chip.term{background:rgba(116,39,116,.06);border-color:rgba(116,39,116,.22);color:var(--p-fg);font-weight:600}
+.chip.more{color:var(--muted-fg)}
+.muted{color:var(--muted-fg)}.s11{font-size:11px;line-height:15px}.s12{font-size:12px}.b{font-weight:600}
+.ok{color:#0e700e}.warn{color:var(--w-fg)}.bad{color:var(--d-fg)}
+.sect{font-size:10.5px;line-height:14px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-fg)}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:6px 10px;font-size:12.5px;margin:0}
+.kv dt{color:var(--muted-fg)}.kv dd{margin:0;min-width:0}
+.note{background:var(--i-bg);color:var(--i-fg);border:1px solid rgba(36,95,150,.2);border-radius:6px;padding:8px 10px;font-size:12px;line-height:17px;display:flex;gap:8px;align-items:flex-start}
+.guard{background:var(--w-bg);color:var(--w-fg);border:1px solid rgba(131,91,0,.22);border-radius:6px;padding:8px 10px;font-size:12px;line-height:17px;display:flex;gap:8px;align-items:flex-start}
+.guard b,.note b{font-weight:600}
+.code{font-family:Consolas,"Cascadia Mono",monospace;font-size:11.5px;line-height:16px;background:#f6f6f6;border:1px solid var(--border);border-radius:4px;padding:2px 6px;color:#3b3b3b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.bar{height:6px;border-radius:9px;background:#ececec;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.checks{display:flex;flex-direction:column;gap:7px;font-size:12.5px}
+.checks div{display:flex;align-items:center;gap:8px}
+.checks .r{margin-left:auto;font-size:11.5px;color:var(--muted-fg);white-space:nowrap}
+p{margin:0}
+.para{font-size:12.5px;line-height:19px;color:#333}
+.wm{position:absolute;right:24px;bottom:6px;font-size:11px;color:#8a8a8a}
+.link{color:#0f6cbd;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+</style></head>
+<body style="width:1440px">
+<div class="app"><div class="spectrum"></div>
+
+<aside>
+  <div class="brand"><span class="brand-mark"><svg class="i " viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
+    <div><div class="brand-t">Fabric Atlas</div><div class="brand-s">Workspace governance</div></div></div>
+  <nav><div class="ng"><div class="ngl">Explore</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Overview</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>Atlas Insights</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></svg>Map &amp; lineage</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>External lineage</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/></svg>Catalog</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg>Asset Catalog</div></div><div class="ng new"><div class="ngl">Business assets<span class=new-pill>New</span></div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>Data products</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Business glossary</div><div class="ni active"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg>Critical data elements</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Objectives</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Access requests<span class="badge b-t" style="margin-left:auto;padding:0 6px">2</span></div></div><div class="ng"><div class="ngl">Govern</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Governance Center</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Access Review</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/></svg>Connections</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>Atlas Scout</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My items</div></div><div class="ng"><div class="ngl">Operate</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>Jobs &amp; health</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>Workspace Hub</div></div><div class="ng"><div class="ngl">System</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></svg>MCP</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>About</div></div></nav>
+  <div class="wscard"><div class="k">Synchronized scope</div><div class="v">4 workspaces</div>
+    <div class="s11" style="margin-top:3px">AlpineRent Analytics + 3 more</div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:5px" class="s11"><span class="dot"></span>200 Fabric items</div></div>
+</aside>
+<main>
+  <header>
+    <div class="crumb">Business assets <span>›</span> <b>Critical data elements</b></div>
+    <div class="hsp"></div>
+    <div class="search"><svg class="i " viewBox="0 0 24 24" width="15" height="15"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>Search products, terms, columns<kbd>Ctrl K</kbd></div>
+    <div class="syncmeta"><span class="dot"></span>Synced today 06:10</div>
+    <span class="btn"><svg class="i " viewBox="0 0 24 24" width="14" height="14"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Sync</span>
+  </header>
+  <div class="canvas">
+
+<style>
+.facet{padding:12px 14px;border-bottom:1px solid var(--border)}
+.facet:last-child{border-bottom:0}
+.facet .sect{margin-bottom:7px}
+.fr{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:18px;padding:3px 0;color:#333}
+.fr .n{margin-left:auto;font-size:11.5px;color:var(--muted-fg)}
+.fr.sub{padding-left:18px}
+.cbx{width:14px;height:14px;border:1.5px solid #8a8a8a;border-radius:3px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.cbx.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.pcard{padding:13px 14px 12px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.pcard .top{display:flex;align-items:flex-start;gap:10px}
+.picon{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pcard h3{margin:0;font-size:14px;line-height:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .dom{font-size:11.5px;line-height:16px;color:var(--muted-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .desc{font-size:12.5px;line-height:18px;color:#3a3a3a;height:54px;overflow:hidden}
+.pcard .sub2{display:flex;align-items:center;gap:5px;font-size:11.5px;line-height:16px;color:var(--muted-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.pcard .terms{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden}
+.pcard .foot{display:flex;align-items:center;gap:10px;padding-top:9px;border-top:1px solid var(--border);font-size:12px;color:var(--muted-fg)}
+.pcard .foot .own{display:flex;align-items:center;gap:6px;color:var(--fg);min-width:0}
+.pcard .foot .own span.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .foot .r{margin-left:auto;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.score{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:20px;border-radius:10px;font-size:11.5px;font-weight:700;padding:0 6px}
+.sc-g{background:var(--s-bg);color:var(--s-fg)}.sc-f{background:var(--w-bg);color:var(--w-fg)}.sc-p{background:var(--d-bg);color:var(--d-fg)}
+.freq{display:flex;align-items:center;gap:5px;font-size:11.5px}
+.hero{display:flex;align-items:flex-start;gap:14px;padding:16px 18px 12px}
+.hero h1{margin:0;font-size:21px;line-height:28px;font-weight:600}
+.hero .line{font-size:12.5px;color:var(--muted-fg);margin-top:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.metastrip{display:grid;grid-template-columns:1.25fr 1.25fr 1.1fr .9fr .9fr;border-top:1px solid var(--border)}
+.metastrip>div{padding:10px 18px;border-right:1px solid var(--border);min-width:0}
+.metastrip>div:last-child{border-right:0}
+.metastrip .sect{margin-bottom:4px}
+.avs{display:flex;align-items:center}
+.avs .av+.av{margin-left:-5px}
+.tree{display:flex;flex-direction:column;font-size:13px}
+.tn{display:flex;align-items:center;gap:7px;height:29px;padding:0 10px;border-radius:4px;white-space:nowrap;color:#333}
+.tn .chev{color:#8a8a8a;width:14px;display:inline-flex}
+.tn .n{margin-left:auto;font-size:11px;color:var(--muted-fg)}
+.tn.on{background:rgba(17,120,101,.11);color:var(--brand-fg);font-weight:600}
+.tn.l1{padding-left:28px}.tn.l2{padding-left:46px}
+.sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sd-pub{background:#0e700e}.sd-dr{background:#8a8a8a}.sd-ex{background:#a4262c}
+.defn{font-size:14px;line-height:22px;color:#262626;padding:12px 14px;border-left:3px solid var(--purple);background:#fbf8fb;border-radius:0 6px 6px 0}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rel .box{border:1px solid var(--border);border-radius:6px;padding:9px 11px;background:var(--secondary);min-width:0}
+.rel .box .sect{margin-bottom:5px}
+.rel .box .vals{display:flex;flex-wrap:wrap;gap:5px}
+.sugg{border:1px dashed rgba(17,120,101,.45);border-radius:6px;padding:9px 11px;background:rgba(17,120,101,.035);display:flex;flex-direction:column;gap:7px}
+.sugg .acts{display:flex;gap:6px}
+.step{display:flex;align-items:flex-start;gap:10px;position:relative;padding-bottom:14px}
+.step:last-child{padding-bottom:0}
+.step .dotc{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1}
+.step:not(:last-child):after{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--border)}
+.dc-ok{background:#0e700e;color:#fff}.dc-now{background:#fff;border:2px solid var(--primary);color:var(--primary)}.dc-todo{background:#fff;border:2px solid #c8c8c8;color:#8a8a8a}
+.step .tt{font-size:12.5px;font-weight:600;line-height:18px}
+.step .ss{font-size:11.5px;color:var(--muted-fg);line-height:16px}
+.mini{display:flex;align-items:center;gap:3px}
+.mini i{width:14px;height:14px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;flex-shrink:0}
+.mi-ok{background:#0e700e;color:#fff}.mi-now{border:2px solid var(--primary);background:#fff}.mi-todo{border:2px solid #c8c8c8;background:#fff}.mi-no{background:#a4262c;color:#fff}
+.mini .ln{width:8px;height:2px;background:#d0d0d0;flex-shrink:0}
+.okr{padding:13px 16px;display:flex;flex-direction:column;gap:10px}
+.okr .hd{display:flex;align-items:flex-start;gap:12px}
+.okr h3{margin:0;font-size:14.5px;line-height:20px;font-weight:600}
+.okr .meta{font-size:12px;color:var(--muted-fg);display:flex;gap:10px;align-items:center;margin-top:3px;white-space:nowrap}
+.kr{display:grid;grid-template-columns:minmax(0,1.6fr) 170px 120px 92px;gap:14px;align-items:center;font-size:12.5px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:var(--secondary)}
+.kr .lab{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kr .vals{font-size:12px;color:var(--muted-fg);white-space:nowrap}
+.okr .prods{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted-fg);flex-wrap:wrap}
+.pchip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:4px;background:rgba(15,108,189,.07);border:1px solid rgba(15,108,189,.22);color:#0f5ca8;font-size:11.5px;font-weight:600;white-space:nowrap}
+.statusl{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap}
+</style>
+<div class="pagehead"><div><h1>Critical data elements</h1><div class="sub">Columns the business cannot afford to get wrong, mapped across Fabric items. Atlas checks that every mapped column keeps the same type, label and description.</div></div><div class="acts"><span class="btn"><svg class="i " viewBox="0 0 24 24" width="14" height="14"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Import CSV</span><span class="btn primary"><svg class="i " viewBox="0 0 24 24" width="14" height="14"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New element</span></div></div>
+<div class="card" style="margin-bottom:12px">
+  <table><colgroup><col style="width:23%"><col style="width:16%"><col style="width:10%"><col style="width:11%"><col style="width:8%"><col style="width:15%"><col style="width:17%"></colgroup>
+  <thead><tr><th>Element</th><th>Glossary term</th><th>Data type</th><th>Mapped columns</th><th>Items</th><th>Consistency</th><th>Owner</th></tr></thead>
+  <tbody><tr class="on"><td><div class="cell"><span class="picon" style="width:24px;height:24px;border-radius:5px;background:rgba(116,39,116,.09);color:#742774"><svg class="i " viewBox="0 0 24 24" width="13" height="13"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg></span><b>Member ID</b></div></td><td><span class="chip term">Member</span></td><td class="mono s12">string</td><td class="num">5</td><td class="num">4</td><td><span class="badge b-w"><svg class="i " viewBox="0 0 24 24" width="11" height="11"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>3 issues</span></td><td><div class="cell"><span class="av" style="background:#742774;width:20px;height:20px;font-size:9px">LM</span><span class="nowrap">Léa Martin</span></div></td></tr><tr class=""><td><div class="cell"><span class="picon" style="width:24px;height:24px;border-radius:5px;background:rgba(116,39,116,.09);color:#742774"><svg class="i " viewBox="0 0 24 24" width="13" height="13"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg></span><b>Station ID</b></div></td><td><span class="chip term">Station</span></td><td class="mono s12">int64</td><td class="num">6</td><td class="num">4</td><td><span class="badge b-s"><svg class="i " viewBox="0 0 24 24" width="11" height="11"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Consistent</span></td><td><div class="cell"><span class="av" style="background:#0f6cbd;width:20px;height:20px;font-size:9px">TB</span><span class="nowrap">Tom Berg</span></div></td></tr><tr class=""><td><div class="cell"><span class="picon" style="width:24px;height:24px;border-radius:5px;background:rgba(116,39,116,.09);color:#742774"><svg class="i " viewBox="0 0 24 24" width="13" height="13"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg></span><b>Rental date</b></div></td><td><span class="chip term">Rental</span></td><td class="mono s12">date</td><td class="num">7</td><td class="num">3</td><td><span class="badge b-s"><svg class="i " viewBox="0 0 24 24" width="11" height="11"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Consistent</span></td><td><div class="cell"><span class="av" style="background:#0f6cbd;width:20px;height:20px;font-size:9px">TB</span><span class="nowrap">Tom Berg</span></div></td></tr><tr class=""><td><div class="cell"><span class="picon" style="width:24px;height:24px;border-radius:5px;background:rgba(116,39,116,.09);color:#742774"><svg class="i " viewBox="0 0 24 24" width="13" height="13"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg></span><b>Revenue amount (CHF)</b></div></td><td><span class="chip term">Revenue</span></td><td class="mono s12">double</td><td class="num">6</td><td class="num">2</td><td><span class="badge b-w"><svg class="i " viewBox="0 0 24 24" width="11" height="11"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>1 issue</span></td><td><div class="cell"><span class="av" style="background:#742774;width:20px;height:20px;font-size:9px">LM</span><span class="nowrap">Léa Martin</span></div></td></tr><tr class=""><td><div class="cell"><span class="picon" style="width:24px;height:24px;border-radius:5px;background:rgba(116,39,116,.09);color:#742774"><svg class="i " viewBox="0 0 24 24" width="13" height="13"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg></span><b>Membership tier</b></div></td><td><span class="chip term">Membership tier</span></td><td class="mono s12">string</td><td class="num">3</td><td class="num">2</td><td><span class="badge b-s"><svg class="i " viewBox="0 0 24 24" width="11" height="11"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Consistent</span></td><td><div class="cell"><span class="av" style="background:#926f16;width:20px;height:20px;font-size:9px">BI</span><span class="nowrap">BI Analysts</span></div></td></tr><tr class=""><td><div class="cell"><span class="picon" style="width:24px;height:24px;border-radius:5px;background:rgba(116,39,116,.09);color:#742774"><svg class="i " viewBox="0 0 24 24" width="13" height="13"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg></span><b>Resort</b></div></td><td><span class="chip term">Resort</span></td><td class="mono s12">string</td><td class="num">4</td><td class="num">2</td><td><span class="badge b-s"><svg class="i " viewBox="0 0 24 24" width="11" height="11"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Consistent</span></td><td><div class="cell"><span class="av" style="background:#0f6cbd;width:20px;height:20px;font-size:9px">TB</span><span class="nowrap">Tom Berg</span></div></td></tr></tbody></table>
+</div>
+<div class="grid" style="grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);align-items:start">
+  <div class="card">
+    <div class="hero" style="padding:14px 16px 10px">
+      <span class="picon" style="width:38px;height:38px;border-radius:8px;background:rgba(116,39,116,.09);color:#742774"><svg class="i " viewBox="0 0 24 24" width="19" height="19"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg></span>
+      <div style="min-width:0"><div style="display:flex;align-items:center;gap:8px"><h1 style="font-size:18px;line-height:24px">Member ID</h1><span class="chip term">Member</span><span class="badge b-m">string</span></div>
+        <div class="line">Identifier of a member across rentals, billing and marketing. Twelve characters, never reused.</div></div>
+      <div style="margin-left:auto;display:flex;gap:8px"><span class="btn"><svg class="i " viewBox="0 0 24 24" width="14" height="14"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Edit</span><span class="btn"><svg class="i " viewBox="0 0 24 24" width="14" height="14"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Map column</span></div>
+    </div>
+    <table style="border-top:1px solid var(--border)"><colgroup><col style="width:29%"><col style="width:15%"><col style="width:19%"><col style="width:14%"><col style="width:12%"><col style="width:11%"></colgroup>
+    <thead><tr><th>Item and table</th><th>Column</th><th>Data type</th><th>Sensitivity</th><th>Described</th><th>Status</th></tr></thead>
+    <tbody><tr><td><div class="cell"><span class="tg" style="background:#27845d;width:22px;height:22px;font-size:10px">LH</span><div class="t"><b>alpinerent_lakehouse</b><div class="s">bronze_rentals</div></div></div></td><td class="mono b nowrap">member_id</td><td class="nowrap"><span class="mono">string</span></td><td><span class="badge b-p">Confidential</span></td><td><span class="ok"><svg class="i " viewBox="0 0 24 24" width="14" height="14"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="ok"><svg class="i " viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span></td></tr><tr><td><div class="cell"><span class="tg" style="background:#27845d;width:22px;height:22px;font-size:10px">LH</span><div class="t"><b>alpinerent_lakehouse</b><div class="s">silver_members</div></div></div></td><td class="mono b nowrap">member_id</td><td class="nowrap"><span class="mono">string</span></td><td><span class="badge b-p">Confidential</span></td><td><span class="ok"><svg class="i " viewBox="0 0 24 24" width="14" height="14"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="ok"><svg class="i " viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span></td></tr><tr><td><div class="cell"><span class="tg" style="background:#196cf4;width:22px;height:22px;font-size:10px">DW</span><div class="t"><b>alpinerent_dw</b><div class="s">dim_member</div></div></div></td><td class="mono b nowrap">member_key</td><td class="nowrap"><span class="mono bad b">bigint</span> <span class="s11 bad">expected string</span></td><td><span class="badge b-p">Confidential</span></td><td><span class="warn s12">Missing</span></td><td><span class="badge b-w">2 issues</span></td></tr><tr><td><div class="cell"><span class="tg" style="background:#926f16;width:22px;height:22px;font-size:10px">SM</span><div class="t"><b>AlpineRent Sales Model</b><div class="s">Members</div></div></div></td><td class="mono b nowrap">Member ID</td><td class="nowrap"><span class="mono">string</span></td><td><span class="badge b-p">Confidential</span></td><td><span class="ok"><svg class="i " viewBox="0 0 24 24" width="14" height="14"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="ok"><svg class="i " viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span></td></tr><tr><td><div class="cell"><span class="tg" style="background:#0e8376;width:22px;height:22px;font-size:10px">KQ</span><div class="t"><b>AlpineRent Telemetry</b><div class="s">RentalEvents</div></div></div></td><td class="mono b nowrap">memberId</td><td class="nowrap"><span class="mono">string</span></td><td><span class="badge b-w"><svg class="i " viewBox="0 0 24 24" width="11" height="11"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>No label</span></td><td><span class="warn s12">Missing</span></td><td><span class="badge b-w">2 issues</span></td></tr></tbody></table>
+    <div style="padding:10px 16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px" class="s12">
+      <span class="muted">Used by data products</span><span class="pchip"><svg class="i " viewBox="0 0 24 24" width="12" height="12"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>Member Segments</span><span class="pchip"><svg class="i " viewBox="0 0 24 24" width="12" height="12"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>Rental Performance</span>
+      <span class="muted s11" style="margin-left:auto">Derived from the mapped columns</span></div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="ch"><h2><svg class="i " viewBox="0 0 24 24" width="15" height="15"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg>Checks</h2><span class="meta">3 issues on 2 columns</span></div>
+      <div class="cb" style="display:flex;flex-direction:column;gap:9px">
+        <div class="guard"><svg class="i " viewBox="0 0 24 24" width="15" height="15"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><b>Type differs.</b> dim_member.member_key is bigint. The element is a string, so leading zeros are lost.</div></div>
+        <div class="guard"><svg class="i " viewBox="0 0 24 24" width="15" height="15"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><b>No sensitivity label.</b> AlpineRent Telemetry holds memberId without a label, while every other copy is Confidential.</div></div>
+        <div class="guard"><svg class="i " viewBox="0 0 24 24" width="15" height="15"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><b>2 columns without a description.</b> Atlas can draft them with the opt-in AI suggestions.</div></div>
+      </div></div>
+    <div class="card"><div class="ch"><h2><svg class="i " viewBox="0 0 24 24" width="15" height="15"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Suggested columns</h2><span class="meta">from synced metadata</span></div>
+      <div class="cb" style="display:flex;flex-direction:column;gap:9px">
+        <div class="sugg"><div class="s12"><b>Ontology binding.</b> Member.memberId is bound to <span class="mono">silver_rentals.member_id</span> in alpinerent_lakehouse.</div><div class="acts"><span class="btn sm primary">Map</span><span class="btn sm">Dismiss</span></div></div>
+        <div class="sugg"><div class="s12"><b>Name match.</b> <span class="mono">MemberNumber</span> in AlpineRent Telemetry, table DeviceSessions.</div><div class="acts"><span class="btn sm primary">Map</span><span class="btn sm">Dismiss</span></div></div>
+      </div></div>
+  </div>
+</div>
+  </div>
+</main>
+<div class="wm">Mockup · fictional demo data</div>
+</div>
+</body></html>

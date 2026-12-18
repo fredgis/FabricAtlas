@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Business assets overview (mockup)</title>
+<style>
+:root{
+  --bg:#f5f5f5;--fg:#242424;--card:#fff;--primary:#117865;--brand-fg:#0c695a;--secondary:#fafafa;
+  --muted:#f0f0f0;--muted-fg:#616161;--border:#e0e0e0;--input:#d1d1d1;
+  --purple:#742774;--magenta:#b146c2;--blue:#0078d4;--teal:#117865;
+  --w-bg:#fff8eb;--w-fg:#835b00;--d-bg:#fcf0f0;--d-fg:#a4262c;--s-bg:#edf6ef;--s-fg:#28623c;--i-bg:#edf4fc;--i-fg:#245f96;
+  --p-bg:#f7eef7;--p-fg:#742774;
+  --sh2:0 0 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.14);
+  --sh4:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI","Segoe UI Web (West European)",-apple-system,sans-serif;font-size:13px;line-height:18px;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased}
+.num{font-family:Bahnschrift,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:Consolas,"Cascadia Mono",monospace}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.spectrum{position:absolute;top:0;left:0;right:0;height:3px;z-index:10;background:linear-gradient(90deg,var(--purple),var(--magenta) 34%,var(--blue) 67%,var(--teal))}
+.app{display:flex;min-height:100vh;padding-top:3px;position:relative}
+aside{width:224px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:15px 14px 12px}
+.brand-mark{width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--sh4);background:linear-gradient(145deg,var(--purple),var(--blue) 56%,var(--teal))}
+.brand-t{font-size:15px;font-weight:600;line-height:18px}
+.brand-s{font-size:11px;line-height:14px;color:var(--muted-fg);margin-top:1px}
+nav{padding:0 10px 10px}
+.ng{margin-top:10px}.ng:first-child{margin-top:0}
+.ngl{display:flex;align-items:center;gap:6px;padding:0 10px 4px;font-size:10px;line-height:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg)}
+.ng.new{background:rgba(17,120,101,.045);border:1px solid rgba(17,120,101,.18);border-radius:6px;padding:7px 4px 4px;margin-left:-4px;margin-right:-4px}
+.ng.new .ngl{color:var(--brand-fg)}
+.ni{position:relative;display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:4px;font-size:13px;line-height:18px;font-weight:500;color:rgba(36,36,36,.75);margin-bottom:1px;white-space:nowrap}
+.ni.active{background:rgba(17,120,101,.11);color:var(--brand-fg);font-weight:600}
+.ni.active:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:9px;background:var(--primary)}
+.new-pill{display:inline-flex;align-items:center;font-size:9.5px;line-height:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:0 6px;border-radius:999px;background:rgba(17,120,101,.14);color:var(--brand-fg)}
+.wscard{margin:auto 12px 12px;border:1px solid var(--border);background:var(--secondary);border-radius:6px;padding:10px 11px;font-size:12px;color:var(--muted-fg)}
+.wscard .k{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.wscard .v{font-size:13px;font-weight:700;color:var(--fg);margin-top:2px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0e700e;flex-shrink:0}
+
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{height:52px;flex-shrink:0;background:var(--card);box-shadow:var(--sh2);display:flex;align-items:center;gap:10px;padding:0 20px;z-index:2}
+.crumb{font-size:13px;color:var(--muted-fg);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.crumb b{color:var(--fg);font-weight:600}
+.hsp{flex:1}
+.search{display:flex;align-items:center;gap:8px;height:32px;width:300px;padding:0 10px;border-radius:4px;background:var(--secondary);border:1px solid var(--border);font-size:12.5px;color:var(--muted-fg);white-space:nowrap}
+kbd{margin-left:auto;font-family:"Segoe UI";font-size:11px;line-height:16px;border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff;color:var(--muted-fg)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:4px;font-size:12.5px;font-weight:600;border:1px solid var(--input);background:var(--card);color:var(--fg);white-space:nowrap}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.sm{height:26px;padding:0 9px;font-size:12px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--brand-fg)}
+.btn.danger{color:var(--d-fg)}
+.syncmeta{font-size:12px;color:var(--muted-fg);white-space:nowrap;display:flex;align-items:center;gap:6px}
+
+.canvas{flex:1;padding:18px 24px 22px;background:radial-gradient(circle at 92% -8%,rgba(116,39,116,.05),transparent 28%),var(--bg)}
+.pagehead{display:flex;align-items:flex-end;gap:16px;margin-bottom:14px}
+.pagehead h1{margin:0;font-size:21px;line-height:28px;font-weight:600}
+.pagehead .sub{font-size:12.5px;line-height:18px;color:var(--muted-fg);margin-top:2px;max-width:720px}
+.pagehead .acts{margin-left:auto;display:flex;gap:8px}
+.card{background:var(--card);border-radius:8px;box-shadow:var(--sh2);border:1px solid var(--border);min-width:0}
+.ch{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--border)}
+.ch h2{margin:0;font-size:13.5px;line-height:18px;font-weight:600;display:flex;align-items:center;gap:7px}
+.ch .meta{margin-left:auto;font-size:11.5px;color:var(--muted-fg);white-space:nowrap}
+.cb{padding:12px 14px}
+.grid{display:grid;gap:12px}
+.kpi{padding:11px 14px}
+.kpi .l{font-size:11.5px;color:var(--muted-fg);display:flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
+.kpi .v{font-size:24px;line-height:30px;font-weight:700;margin-top:2px}
+.kpi .v small{font-size:13px;font-weight:600;color:var(--muted-fg)}
+.kpi .d{font-size:11.5px;color:var(--muted-fg);margin-top:1px;white-space:nowrap}
+.tabsrow{display:flex;align-items:center;border-bottom:1px solid var(--border);padding:0 10px;background:var(--card);border-radius:0 0 8px 8px}
+.tab{position:relative;padding:10px 12px;font-size:13px;font-weight:600;color:var(--muted-fg);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tab.on{color:var(--brand-fg)}
+.tab.on:after{content:"";position:absolute;left:9px;right:9px;bottom:-1px;height:2px;border-radius:2px;background:var(--brand-fg)}
+.tab .c{font-size:11px;font-weight:600;background:var(--muted);color:var(--muted-fg);border-radius:9px;padding:0 6px;line-height:16px}
+.tab.on .c{background:rgba(17,120,101,.12);color:var(--brand-fg)}
+
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.input{height:30px;border:1px solid var(--input);border-radius:4px;display:flex;align-items:center;padding:0 10px;font-size:12.5px;background:#fff;gap:7px;color:var(--muted-fg);white-space:nowrap}
+.sel{height:30px;border:1px solid var(--input);border-radius:4px;display:inline-flex;align-items:center;padding:0 8px 0 10px;font-size:12px;background:#fff;gap:5px;color:var(--fg);white-space:nowrap}
+.sel.active{border-color:var(--primary);background:rgba(17,120,101,.08);color:var(--brand-fg);font-weight:600}
+.sel em{font-style:normal;color:var(--muted-fg)}
+.seg{display:inline-flex;border:1px solid var(--input);border-radius:4px;overflow:hidden;background:#fff}
+.seg span{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;font-size:12px;font-weight:600;color:var(--muted-fg)}
+.seg span.on{background:rgba(17,120,101,.1);color:var(--brand-fg)}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+th{background:var(--secondary);text-align:left;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-fg);padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:middle;overflow:hidden}
+tr:last-child td{border-bottom:0}
+tr.on td{background:rgba(17,120,101,.06)}
+tr.on td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
+.tg{border-radius:5px;color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:12px}
+.av{border-radius:50%;color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:12px;box-shadow:0 0 0 2px #fff}
+.cell{display:flex;align-items:center;gap:8px;min-width:0}
+.cell .t{min-width:0}
+.cell b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .s{font-size:11px;line-height:15px;color:var(--muted-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nowrap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:16px;font-weight:600;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.b-w{background:var(--w-bg);color:var(--w-fg);border:1px solid rgba(131,91,0,.22)}
+.b-s{background:var(--s-bg);color:var(--s-fg);border:1px solid rgba(40,98,60,.22)}
+.b-d{background:var(--d-bg);color:var(--d-fg);border:1px solid rgba(164,38,44,.22)}
+.b-i{background:var(--i-bg);color:var(--i-fg);border:1px solid rgba(36,95,150,.22)}
+.b-p{background:var(--p-bg);color:var(--p-fg);border:1px solid rgba(116,39,116,.22)}
+.b-m{background:var(--muted);color:var(--muted-fg);border:1px solid var(--border)}
+.b-t{background:rgba(17,120,101,.09);color:var(--brand-fg);border:1px solid rgba(17,120,101,.25)}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border:1px solid var(--border);border-radius:999px;font-size:11.5px;background:#fff;color:var(--fg);white-space:nowrap}
+.chip.term{background:rgba(116,39,116,.06);border-color:rgba(116,39,116,.22);color:var(--p-fg);font-weight:600}
+.chip.more{color:var(--muted-fg)}
+.muted{color:var(--muted-fg)}.s11{font-size:11px;line-height:15px}.s12{font-size:12px}.b{font-weight:600}
+.ok{color:#0e700e}.warn{color:var(--w-fg)}.bad{color:var(--d-fg)}
+.sect{font-size:10.5px;line-height:14px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-fg)}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:6px 10px;font-size:12.5px;margin:0}
+.kv dt{color:var(--muted-fg)}.kv dd{margin:0;min-width:0}
+.note{background:var(--i-bg);color:var(--i-fg);border:1px solid rgba(36,95,150,.2);border-radius:6px;padding:8px 10px;font-size:12px;line-height:17px;display:flex;gap:8px;align-items:flex-start}
+.guard{background:var(--w-bg);color:var(--w-fg);border:1px solid rgba(131,91,0,.22);border-radius:6px;padding:8px 10px;font-size:12px;line-height:17px;display:flex;gap:8px;align-items:flex-start}
+.guard b,.note b{font-weight:600}
+.code{font-family:Consolas,"Cascadia Mono",monospace;font-size:11.5px;line-height:16px;background:#f6f6f6;border:1px solid var(--border);border-radius:4px;padding:2px 6px;color:#3b3b3b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.bar{height:6px;border-radius:9px;background:#ececec;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.checks{display:flex;flex-direction:column;gap:7px;font-size:12.5px}
+.checks div{display:flex;align-items:center;gap:8px}
+.checks .r{margin-left:auto;font-size:11.5px;color:var(--muted-fg);white-space:nowrap}
+p{margin:0}
+.para{font-size:12.5px;line-height:19px;color:#333}
+.wm{position:absolute;right:24px;bottom:6px;font-size:11px;color:#8a8a8a}
+.link{color:#0f6cbd;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+
+.wrap{padding:26px 30px 28px}
+.title h1{margin:0;font-size:24px;line-height:32px;font-weight:600}
+.title .sub{font-size:13.5px;line-height:20px;color:var(--muted-fg);margin-top:3px;max-width:1000px}
+.stage{display:grid;grid-template-columns:236px 40px minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch;margin-top:18px}
+.navcard{overflow:hidden;display:flex;flex-direction:column}
+.navcard aside{width:100%;border-right:0;flex:1}
+.navcap{padding:9px 12px;border-top:1px solid var(--border);font-size:11.5px;line-height:16px;color:var(--muted-fg);background:var(--secondary)}
+.col{display:flex;flex-direction:column;overflow:hidden}
+.colh{padding:12px 14px 10px;border-bottom:1px solid var(--border)}
+.ct{font-size:14px;font-weight:600;line-height:19px}
+.cs{font-size:11.5px;color:var(--muted-fg);line-height:16px;margin-top:2px}
+.rows{display:flex;flex-direction:column;padding:6px 0;flex:1}
+.row{display:flex;gap:10px;align-items:flex-start;padding:7px 14px}
+.ri{width:28px;height:28px;border-radius:6px;background:var(--secondary);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rt{font-size:12.5px;font-weight:600;line-height:17px}
+.rs{font-size:11.5px;color:var(--muted-fg);line-height:16px}
+.cf{padding:9px 14px;border-top:1px solid var(--border);font-size:11.5px;line-height:16px;background:var(--secondary);color:#3f3f3f}
+.arr{display:flex;align-items:center;justify-content:center}
+.arr span{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--border);box-shadow:var(--sh2);display:flex;align-items:center;justify-content:center;color:var(--brand-fg)}
+.band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.band .card{padding:12px 14px;display:flex;gap:11px;align-items:flex-start}
+.band .bi{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.band .bt{font-size:13px;font-weight:600;line-height:18px}
+.band .bs{font-size:12px;line-height:17px;color:#3f3f3f;margin-top:2px}
+</style></head><body style="width:1440px;position:relative">
+<div class="spectrum"></div>
+<div class="wrap">
+  <div class="title"><h1>Business assets in Fabric Atlas</h1>
+    <div class="sub">A new navigation group on top of what Atlas already syncs. Owners and stewards add the business context in Atlas; the Fabric items stay where they are, and Atlas still never reads business rows or grants access.</div></div>
+  <div class="stage">
+    <div class="card navcard">
+<aside>
+  <div class="brand"><span class="brand-mark"><svg class="i " viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
+    <div><div class="brand-t">Fabric Atlas</div><div class="brand-s">Workspace governance</div></div></div>
+  <nav><div class="ng"><div class="ngl">Explore</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Overview</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>Atlas Insights</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></svg>Map &amp; lineage</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>External lineage</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/></svg>Catalog</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg>Asset Catalog</div></div><div class="ng new"><div class="ngl">Business assets<span class=new-pill>New</span></div><div class="ni active"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>Data products</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Business glossary</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg>Critical data elements</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Objectives</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Access requests<span class="badge b-t" style="margin-left:auto;padding:0 6px">2</span></div></div><div class="ng"><div class="ngl">Govern</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Governance Center</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Access Review</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/></svg>Connections</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>Atlas Scout</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My items</div></div><div class="ng"><div class="ngl">Operate</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>Jobs &amp; health</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>Workspace Hub</div></div><div class="ng"><div class="ngl">System</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></svg>MCP</div><div class="ni"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>About</div></div></nav>
+  <div class="wscard"><div class="k">Synchronized scope</div><div class="v">4 workspaces</div>
+    <div class="s11" style="margin-top:3px">AlpineRent Analytics + 3 more</div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:5px" class="s11"><span class="dot"></span>200 Fabric items</div></div>
+</aside><div class="navcap">New group between Explore and Govern. The Access requests badge counts requests waiting for the signed-in user.</div></div>
+    <div class="arr"><span><svg class="i " viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+    <div class="col card"><div class="colh" style="border-top:3px solid #0078d4"><div class="ct">Already synced from Fabric</div><div class="cs">Read only, refreshed at every sync</div></div><div class="rows"><div class="row"><span class="ri" style="color:#0078d4"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg></span><div style="min-width:0"><div class="rt">Items</div><div class="rs">owner, endorsement, sensitivity label, tags, refresh time</div></div></div><div class="row"><span class="ri" style="color:#0078d4"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/></svg></span><div style="min-width:0"><div class="rt">Fabric domains and subdomains</div><div class="rs">already used by Governance Center and Insights</div></div></div><div class="row"><span class="ri" style="color:#0078d4"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></svg></span><div style="min-width:0"><div class="rt">Lineage</div><div class="rs">item to item, plus object lineage where Fabric exposes it</div></div></div><div class="row"><span class="ri" style="color:#0078d4"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><div style="min-width:0"><div class="rt">Access grants and principals</div><div class="rs">workspace roles, item shares, OneLake roles</div></div></div><div class="row"><span class="ri" style="color:#0078d4"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></svg></span><div style="min-width:0"><div class="rt">Tables, columns and measures</div><div class="rs">data types, descriptions, DAX expressions</div></div></div><div class="row"><span class="ri" style="color:#0078d4"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span><div style="min-width:0"><div class="rt">Fabric IQ ontology</div><div class="rs">entities, properties and their column bindings</div></div></div><div class="row"><span class="ri" style="color:#0078d4"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span><div style="min-width:0"><div class="rt">Job runs and incidents</div><div class="rs">failures, freshness, operational history</div></div></div><div class="row"><span class="ri" style="color:#0078d4"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><div style="min-width:0"><div class="rt">Snapshot history</div><div class="rs">breaking changes between two syncs</div></div></div></div><div class="cf">Nothing new to collect for phase 1: every link target already exists in the snapshot.</div></div>
+    <div class="arr"><span><svg class="i " viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+    <div class="col card"><div class="colh" style="border-top:3px solid #742774"><div class="ct">New business layer</div><div class="cs">Rayfin entities in the Atlas database</div></div><div class="rows"><div class="row"><span class="ri" style="color:#742774"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span><div style="min-width:0"><div class="rt">DataProduct</div><div class="rs">type, audience, use case, terms of use, status, version</div></div></div><div class="row"><span class="ri" style="color:#742774"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div style="min-width:0"><div class="rt">DataProductAsset</div><div class="rs">product to a Fabric item ID or catalog object ID, with a role</div></div></div><div class="row"><span class="ri" style="color:#742774"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><div style="min-width:0"><div class="rt">GlossaryTerm</div><div class="rs">definition, parent, acronyms, synonyms, status, domain</div></div></div><div class="row"><span class="ri" style="color:#742774"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg></span><div style="min-width:0"><div class="rt">TermLink</div><div class="rs">term to a product, item, column or measure</div></div></div><div class="row"><span class="ri" style="color:#742774"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg></span><div style="min-width:0"><div class="rt">CriticalDataElement and CdeColumn</div><div class="rs">logical element mapped to physical columns</div></div></div><div class="row"><span class="ri" style="color:#742774"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div style="min-width:0"><div class="rt">Objective and KeyResult</div><div class="rs">goal, owner, target date, typed progress</div></div></div><div class="row"><span class="ri" style="color:#742774"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><div style="min-width:0"><div class="rt">AccessRequest and ApprovalStep</div><div class="rs">purpose, attestations, decisions, expiry</div></div></div><div class="row"><span class="ri" style="color:#742774"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><div style="min-width:0"><div class="rt">AttributeDefinition</div><div class="rs">custom attributes defined by the Atlas admin</div></div></div></div><div class="cf">Links use Fabric item IDs and catalog object IDs, so they survive renames and resyncs.</div></div>
+    <div class="arr"><span><svg class="i " viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+    <div class="col card"><div class="colh" style="border-top:3px solid #117865"><div class="ct">Where it shows up</div><div class="cs">Existing pages and tools reuse it</div></div><div class="rows"><div class="row"><span class="ri" style="color:#117865"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span><div style="min-width:0"><div class="rt">Business assets section</div><div class="rs">five new pages in the left navigation</div></div></div><div class="row"><span class="ri" style="color:#117865"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><div style="min-width:0"><div class="rt">Governance Center</div><div class="rs">a Business category of findings for owners</div></div></div><div class="row"><span class="ri" style="color:#117865"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/></svg></span><div style="min-width:0"><div class="rt">Catalog and Asset Catalog</div><div class="rs">product and term chips on items and columns</div></div></div><div class="row"><span class="ri" style="color:#117865"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></span><div style="min-width:0"><div class="rt">Ctrl K search</div><div class="rs">products, terms and critical elements</div></div></div><div class="row"><span class="ri" style="color:#117865"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg></span><div style="min-width:0"><div class="rt">Atlas Insights</div><div class="rs">coverage tiles: items in a product, terms linked</div></div></div><div class="row"><span class="ri" style="color:#117865"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></span><div style="min-width:0"><div class="rt">Atlas Scout and MCP</div><div class="rs">read-only tools for products and terms</div></div></div><div class="row"><span class="ri" style="color:#117865"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span><div style="min-width:0"><div class="rt">Teams notifications</div><div class="rs">new requests, decisions, publication</div></div></div><div class="row"><span class="ri" style="color:#117865"><svg class="i " viewBox="0 0 24 24" width="16" height="16"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></span><div style="min-width:0"><div class="rt">CSV and JSON export</div><div class="rs">the same columns as the Purview bulk import</div></div></div></div><div class="cf">Every response keeps the snapshot date, so readers know how fresh a check is.</div></div>
+  </div>
+  <div class="band">
+    <div class="card"><span class="bi" style="background:rgba(116,39,116,.09);color:#742774"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg></span><div><div class="bt">Move off Purview</div><div class="bs">A script reads data products, terms and critical data elements through the Purview Unified Catalog REST API and writes one JSON file. Atlas imports it and lists the assets it could not match to a Fabric item.</div></div></div>
+    <div class="card"><span class="bi" style="background:rgba(15,108,189,.09);color:#0f6cbd"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span><div><div class="bt">Four roles</div><div class="bs">Every signed-in user reads. Product owners edit their products, stewards edit terms and critical elements, and the Atlas admin manages attributes and approves imports.</div></div></div>
+    <div class="card"><span class="bi" style="background:rgba(17,120,101,.1);color:#117865"><svg class="i " viewBox="0 0 24 24" width="17" height="17"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><div><div class="bt">Exit path to OneLake</div><div class="bs">The Fabric roadmap plans a OneLake catalog business glossary (public preview, Q2 2027). When its API ships, Atlas imports those terms and keeps its own links and checks.</div></div></div>
+  </div>
+</div>
+<div class="wm" style="position:absolute">Mockup · fictional demo data</div>
+</body></html>
